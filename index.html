@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AURA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- AURA Loading Splash Screen -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-glow"></div>
+    <div class="splash-logo">
+      <img src="logo.png" width="56" height="56" alt="" />
+    </div>
+    <div class="splash-title">AURA</div>
+    <div class="splash-sub">Loading workspace &amp; agent harness…</div>
+    <div class="splash-bar"><div class="splash-bar-inner"></div></div>
+  </div>
+
+  <div id="app" class="ide-shell">
+    <!-- Minimal Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="workspacePill" class="ws-trigger" title="Switch Workspace">
+          <img src="logo.png" class="brand-mark" width="22" height="22" alt="" />
+          <span class="ws-name" id="workspaceLabel">starter-app</span>
+          <svg class="chev" viewBox="0 0 16 16" width="13" height="13"><path d="M4.5 6.5 L8 10 L11.5 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <span id="agentStateChip" class="status-pill hidden">
+          <span class="pulse-dot"></span>
+          <span>Working</span>
+        </span>
+        <button id="utilityModalBtn" class="ghost-icon-btn" title="Utility Tools (GitHub, Jetpack, PHP, APK)" aria-label="Utility Tools">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a3.5 3.5 0 01-4.6 4.6L5.3 15.7a1.5 1.5 0 01-2.1-2.1l4.8-4.8a3.5 3.5 0 014.6-4.6l-1.9 1.9 2.1 2.1 1.9-1.9z"/>
+          </svg>
+        </button>
+        <button id="historyBtn" class="ghost-icon-btn" title="Chat History" aria-label="Chat History">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="6.8"/><path d="M10 6.5v3.8l2.5 1.5"/>
+          </svg>
+        </button>
+        <button id="instructionsBtn" class="ghost-icon-btn" title="Custom Instructions" aria-label="Custom Instructions">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3.5h7l3 3V16.5H5v-13z"/><path d="M7.5 9.5h5M7.5 12.5h3.5"/>
+          </svg>
+          <span id="instructionsDot" class="mini-dot hidden"></span>
+        </button>
+        <button id="clearSessionBtn" class="ghost-icon-btn" title="New Conversation" aria-label="New Conversation">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 4v12M4 10h12"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="ghost-icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 110 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <div class="workbench">
+      <aside class="activity-rail">
+        <button class="rail-btn active" data-view="agent" title="Agent">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.7 4.8L16.5 9.5l-4.8 1.7L10 16l-1.7-4.8L3.5 9.5l4.8-1.7L10 3z"/></svg>
+        </button>
+        <button class="rail-btn" data-view="files" title="Files">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 014.5 4h3.6l1.6 1.8h5.8A1.5 1.5 0 0117 7.3v7.2a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 14.5v-9z"/></svg>
+        </button>
+        <button class="rail-btn" data-view="editor" title="Editor">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5L3.5 10 7 13.5M13 6.5L16.5 10 13 13.5M11.2 4.5L8.8 15.5"/></svg>
+        </button>
+        <button class="rail-btn" data-view="artifacts" title="Preview">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="13" height="12" rx="2"/><path d="M3.5 8h13"/></svg>
+          <span id="artifactBadgeRail" class="badge hidden">0</span>
+        </button>
+        <button class="rail-btn" data-view="terminal" title="Shell">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8.5 10l-4 3.5M10.5 13.5h5"/></svg>
+        </button>
+      </aside>
+
+      <main class="panels">
+        <!-- AGENT PANEL -->
+        <section id="panel-agent" class="panel active">
+          <!-- Animated Mission Plan / Todo List -->
+          <details id="missionPlanCard" class="mission-plan hidden" open>
+            <summary class="mission-plan-summary">
+              <div class="plan-left">
+                <svg class="plan-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5.5 8.2l1.6 1.6 3.4-3.6"/></svg>
+                <span id="missionPlanTitle">Mission Plan</span>
+              </div>
+              <div class="plan-right">
+                <span id="missionPlanProgress" class="plan-progress">0/0</span>
+                <svg class="plan-chev" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+              </div>
+            </summary>
+            <div class="plan-bar-track"><div id="missionPlanBarFill" class="plan-bar-fill"></div></div>
+            <ul id="missionPlanSteps" class="plan-steps"></ul>
+          </details>
+
+          <!-- Live 4-Agent Swarm Pipeline Bar -->
+          <div id="swarmStrip" class="swarm-strip hidden">
+            <div class="swarm-step" data-stage="analyzer"><span class="sw-dot"></span><span>Analyze</span></div>
+            <div class="swarm-step" data-stage="coder"><span class="sw-dot"></span><span>Code</span></div>
+            <div class="swarm-step" data-stage="worker"><span class="sw-dot"></span><span>Work</span></div>
+            <div class="swarm-step" data-stage="checker"><span class="sw-dot"></span><span>Check</span></div>
+          </div>
+
+          <!-- Chat & Activity Stream -->
+          <div id="chatStream" class="chat-stream">
+            <div class="welcome-hero">
+              <div class="hero-mark">
+                <img src="logo.png" width="44" height="44" alt="" />
+              </div>
+              <h1 class="hero-title">What shall we build?</h1>
+              <p class="hero-sub">Paste a GitHub link, use <code>@file</code> or <code>/verify</code>, build 3D Three.js videos, or scaffold Android apps.</p>
+              <div class="quick-prompts">
+                <button class="suggestion-btn" data-prompt="/verify Check all files in this workspace for bugs and summarize.">/verify workspace</button>
+                <button class="suggestion-btn" data-prompt="Create an animated 3D Three.js video artifact of a futuristic orbiting solar system with Play/Pause and Record WebM controls.">Create 3D Three.js animated video</button>
+                <button class="suggestion-btn" data-prompt="Scaffold a native Android APK app named QuickNotes with clean dark UI and build script.">Create installable Android app</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Jump-to-Bottom Button (appears when user scrolls up) -->
+          <button id="scrollBottomBtn" class="scroll-bottom-btn hidden" title="Jump to latest">↓</button>
+
+          <!-- Floating Composer -->
+          <div class="composer-dock">
+            <!-- Autocomplete Popup for @file and /commands -->
+            <div id="cmdPopup" class="cmd-popup hidden"></div>
+
+            <!-- Message Queue Strip -->
+            <div id="queueStrip" class="queue-strip hidden"></div>
+
+            <!-- Attachments & Long Pasted Text Chips -->
+            <div id="attachStrip" class="attach-strip hidden"></div>
+
+            <!-- Hidden Native Pickers for + Button -->
+            <input id="imagePickerInput" type="file" accept="image/*" class="hidden" />
+            <input id="filePickerInput" type="file" class="hidden" />
+
+            <div class="composer-card">
+              <div class="composer-top-pills">
+                <div id="activeFileContext" class="ctx-bar hidden">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2.5h5l3 3v8H4v-11z"/></svg>
+                  <span id="activeFileName">index.html</span>
+                </div>
+                <button id="swarmToggleBtn" class="mode-chip" title="Swarm Mode: Analyzer, Coder, Worker, Checker">
+                  <span class="chip-dot"></span>Swarm 4×
+                </button>
+                <select id="tokenModeSelect" class="subtle-select compact" title="Token Budget Mode">
+                  <option value="lite">Lite · 4K+</option>
+                  <option value="balance" selected>Balance · 8K+</option>
+                  <option value="max">Max · 12K+</option>
+                  <option value="ultra_code">Ultra Code</option>
+                </select>
+              </div>
+              <textarea id="promptInput" rows="2" placeholder="Ask anything, @file, /verify, or paste a GitHub link..."></textarea>
+              <div class="composer-footer">
+                <div class="composer-controls">
+                  <!-- + Attach File / Image Button -->
+                  <div class="attach-menu-wrap">
+                    <button id="attachPlusBtn" class="plus-circle" title="Attach File or Image" aria-label="Attach File or Image">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>
+                    </button>
+                    <div id="attachMenu" class="attach-menu hidden">
+                      <button type="button" id="pickImageBtn">Image (Vision)</button>
+                      <button type="button" id="pickFileBtn">Device File</button>
+                      <button type="button" id="pickWorkspaceFileBtn">@Workspace File</button>
+                    </div>
+                  </div>
+                  <button id="providerPill" class="subtle-pill" title="Switch Provider or Model">
+                    <span id="providerBadge" class="prov-dot"></span>
+                    <span id="modelLabel" class="model-text">llama-3.3-70b</span>
+                  </button>
+                  <select id="permSelect" class="subtle-select" title="Agent Execution Mode">
+                    <option value="auto">Auto</option>
+                    <option value="manual" selected>Manual</option>
+                    <option value="plan">Plan</option>
+                  </select>
+                </div>
+                <div class="composer-send">
+                  <button id="stopBtn" class="action-circle stop hidden" title="Stop">
+                    <svg viewBox="0 0 16 16" width="12" height="12"><rect x="3.5" y="3.5" width="9" height="9" rx="1.8" fill="currentColor"/></svg>
+                  </button>
+                  <button id="sendBtn" class="action-circle send" title="Send or Queue">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FILES PANEL -->
+        <section id="panel-files" class="panel">
+          <div class="subbar">
+            <span class="subbar-title">Files</span>
+            <div class="subbar-actions">
+              <button id="newFileBtn" class="text-btn">+ New file</button>
+              <button id="refreshFilesBtn" class="ghost-icon-btn sm" title="Refresh">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 11-1.7-4.2L16 7.5M16 4v3.5h-3.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="path-crumb" id="workspacePathBar">workspaces/starter-app</div>
+          <div id="fileTree" class="file-tree"></div>
+        </section>
+
+        <!-- EDITOR PANEL -->
+        <section id="panel-editor" class="panel">
+          <div class="editor-tabs-bar">
+            <div id="editorTabs" class="editor-tabs"></div>
+            <div class="editor-actions">
+              <button id="askAboutFileBtn" class="text-btn">Ask</button>
+              <button id="saveFileBtn" class="solid-btn">Save</button>
+            </div>
+          </div>
+          <div class="editor-surface">
+            <pre id="lineNumbers" class="line-numbers">1</pre>
+            <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Select a file from Files or let the agent create one..."></textarea>
+          </div>
+          <div class="editor-statusbar">
+            <span id="editorPathStatus">No file open</span>
+            <span id="editorMetaStatus">UTF-8</span>
+          </div>
+        </section>
+
+        <!-- ARTIFACTS PREVIEW PANEL -->
+        <section id="panel-artifacts" class="panel">
+          <div class="subbar">
+            <span class="subbar-title">Preview</span>
+            <select id="artifactSelect" class="subtle-select">
+              <option value="">No artifacts yet</option>
+            </select>
+          </div>
+          <div id="artifactViewport" class="artifact-viewport">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.5"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>
+              <p>Generated UI previews, Three.js animations, and videos appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TERMINAL PANEL -->
+        <section id="panel-terminal" class="panel">
+          <div class="subbar">
+            <span class="subbar-title">Shell</span>
+            <div class="subbar-actions">
+              <button class="text-btn term-quick" data-cmd="ls -la">ls -la</button>
+              <button class="text-btn term-quick" data-cmd="pwd">pwd</button>
+              <button id="clearTermBtn" class="text-btn">Clear</button>
+            </div>
+          </div>
+          <div id="terminalOutput" class="terminal-output">
+            <div class="term-line muted">Shell ready in active workspace.</div>
+          </div>
+          <div class="terminal-input-row">
+            <span class="term-prompt">$</span>
+            <input id="terminalInput" type="text" placeholder="Run a shell command..." autocomplete="off" autocapitalize="off" />
+            <button id="runTermBtn" class="solid-btn">Run</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Clean 5-Tab Bottom Nav (Utility is a feature in the topbar Toolkit modal) -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="agent">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.7 4.8L16.5 9.5l-4.8 1.7L10 16l-1.7-4.8L3.5 9.5l4.8-1.7L10 3z"/></svg>
+        <span>Agent</span>
+      </button>
+      <button class="nav-btn" data-view="files">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 014.5 4h3.6l1.6 1.8h5.8A1.5 1.5 0 0117 7.3v7.2a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 14.5v-9z"/></svg>
+        <span>Files</span>
+      </button>
+      <button class="nav-btn" data-view="editor">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5L3.5 10 7 13.5M13 6.5L16.5 10 13 13.5M11.2 4.5L8.8 15.5"/></svg>
+        <span>Editor</span>
+      </button>
+      <button class="nav-btn" data-view="artifacts">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="13" height="12" rx="2"/><path d="M3.5 8h13"/></svg>
+          <span id="artifactBadgeNav" class="badge hidden">0</span>
+        </span>
+        <span>Preview</span>
+      </button>
+      <button class="nav-btn" data-view="terminal">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8.5 10l-4 3.5M10.5 13.5h5"/></svg>
+        <span>Shell</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- UTILITY TOOLS MODAL (Feature, not a bottom tab) -->
+  <div id="utilityModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Utility Tools</h2>
+        <button id="closeUtilityBtn" class="ghost-icon-btn sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="util-card">
+          <div class="util-title">GitHub Repository</div>
+          <p class="util-desc">Clone any repo into a workspace, or simply paste a GitHub URL in chat for instant AI analysis.</p>
+          <div class="field"><input id="ghRepoInput" type="text" placeholder="owner/repo or https://github.com/owner/repo" /></div>
+          <div class="grid-2">
+            <input id="ghBranchInput" class="util-input" type="text" placeholder="Branch (optional)" />
+            <input id="ghTokenInput" class="util-input" type="password" placeholder="PAT Token (private)" />
+          </div>
+          <div class="util-actions">
+            <button id="cloneRepoBtn" class="solid-btn">Clone Repo</button>
+            <span id="cloneStatus" class="util-status"></span>
+          </div>
+        </div>
+
+        <div class="util-card">
+          <div class="util-title">Scaffold Native Project</div>
+          <div class="field"><input id="scaffoldNameInput" type="text" placeholder="Project name (e.g. MyApp)" /></div>
+          <div class="template-grid">
+            <button class="tpl-btn" data-tpl="android_apk"><strong>Android APK</strong><span>Java + Termux</span></button>
+            <button class="tpl-btn" data-tpl="jetpack"><strong>Jetpack</strong><span>Kotlin M3</span></button>
+            <button class="tpl-btn" data-tpl="php"><strong>PHP App</strong><span>PHP + API</span></button>
+          </div>
+        </div>
+
+        <div class="util-card">
+          <div class="util-title">1-Tap Build &amp; Install APK</div>
+          <div class="util-actions">
+            <button id="easyApkBuildBtn" class="solid-btn">Prepare &amp; Copy</button>
+            <button id="openTermuxBtn" class="text-btn">Open Termux</button>
+            <button id="refreshApksBtn" class="text-btn">Refresh</button>
+          </div>
+          <div id="easyBuildCmdBox" class="cmd-preview hidden"></div>
+          <div id="apkList" class="apk-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT HISTORY MODAL -->
+  <div id="historyModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Chat History</h2>
+        <button id="closeHistoryBtn" class="ghost-icon-btn sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM INSTRUCTIONS MODAL -->
+  <div id="instructionsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Custom Instructions</h2>
+        <button id="closeInstructionsBtn" class="ghost-icon-btn sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="util-desc">Persistent rules the Agent and Swarm roles always follow.</p>
+        <div class="preset-chips" id="instructionPresets">
+          <button type="button" class="preset-chip" data-text="Always write complete, clean code with no TODO placeholders.">No placeholders</button>
+          <button type="button" class="preset-chip" data-text="Prefer Kotlin Jetpack Compose Material 3 dark mode.">Jetpack M3</button>
+          <button type="button" class="preset-chip" data-text="Always double-check edge cases, syntax, and null safety.">Strict QA</button>
+        </div>
+        <div class="field">
+          <textarea id="instructionsInput" rows="4" class="modal-textarea" placeholder="Add your custom rules and follow-up instructions..."></textarea>
+        </div>
+        <div class="provider-box">
+          <div class="section-cap">Saved Memories</div>
+          <div class="row-inline">
+            <input id="newMemoryInput" type="text" placeholder="Add a memory (e.g. Always use Kotlin M3)..." />
+            <button type="button" id="addMemoryBtn" class="solid-btn">Save</button>
+          </div>
+          <div id="memoryList" class="workspace-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="clearInstructionsBtn" class="text-btn">Clear</button>
+        <button id="saveInstructionsBtn" class="solid-btn lg">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (Tabbed: API Integrations | Appearance | Plugins | Agent) -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="closeSettingsBtn" class="ghost-icon-btn sm">✕</button>
+      </div>
+      <div class="settings-tabs" id="settingsTabs">
+        <button type="button" class="stab active" data-stab="api">API</button>
+        <button type="button" class="stab" data-stab="mcp">MCP</button>
+        <button type="button" class="stab" data-stab="appearance">Appearance</button>
+        <button type="button" class="stab" data-stab="plugins">Plugins</button>
+        <button type="button" class="stab" data-stab="agent">Agent</button>
+      </div>
+      <div class="modal-body">
+        <!-- TAB 1: ALL 15 PROVIDERS IN ONE API INTEGRATIONS TAB -->
+        <div id="stab-api" class="stab-pane active">
+          <div class="provider-grid" id="providerGrid"></div>
+          <div class="provider-box" style="margin-top:10px;">
+            <div class="prov-editor-head">
+              <strong id="selectedProvTitle">OpenCode Zen</strong>
+              <span id="selectedProvBadge" class="prov-status-badge">Active</span>
+            </div>
+            <div class="field">
+              <label id="selectedProvKeyLabel">API Key</label>
+              <input id="provKeyInput" type="password" placeholder="Enter API key..." />
+              <button type="button" id="provGetKeyBtn" class="text-btn hidden">Get an API key ↗</button>
+            </div>
+            <div class="field">
+              <label>Base URL (OpenAI-Compatible)</label>
+              <input id="provUrlInput" type="text" placeholder="https://.../v1" />
+            </div>
+            <div class="field">
+              <label>Model ID</label>
+              <div class="row-inline">
+                <input id="provModelInput" type="text" placeholder="model-id" />
+                <button type="button" id="fetchProvModelsBtn" class="text-btn">Fetch</button>
+              </div>
+              <div id="provPresetChips" class="preset-chips"></div>
+              <select id="provFetchedSelect" class="subtle-select full hidden"></select>
+            </div>
+            <div class="util-actions">
+              <button type="button" id="setActiveProvBtn" class="solid-btn">Use This Provider</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1B: MCP SERVERS -->
+        <div id="stab-mcp" class="stab-pane">
+          <div class="provider-box">
+            <div class="section-cap">Add MCP Server (HTTP / JSON-RPC)</div>
+            <div class="field"><label>Server Name</label><input id="mcpNameInput" type="text" placeholder="e.g. github, context7, local" /></div>
+            <div class="field"><label>MCP Endpoint URL</label><input id="mcpUrlInput" type="url" placeholder="https://your-mcp-server/mcp" /></div>
+            <div class="field"><label>Bearer Token (optional)</label><input id="mcpTokenInput" type="password" placeholder="Optional auth token" /></div>
+            <div class="util-actions"><button type="button" id="addMcpBtn" class="solid-btn">Add &amp; Sync Tools</button></div>
+          </div>
+          <div id="mcpServerList" class="workspace-list"></div>
+        </div>
+
+        <!-- TAB 2: APPEARANCE -->
+        <div id="stab-appearance" class="stab-pane">
+          <div class="provider-box">
+            <div class="section-cap">Customization</div>
+            <div class="field">
+              <label>Accent Color (System / Custom)</label>
+              <div class="swatch-row">
+                <button type="button" class="swatch" data-color="#60a5fa" style="background:#60a5fa" title="AURA Blue"></button>
+                <button type="button" class="swatch" data-color="#34d399" style="background:#34d399" title="Emerald"></button>
+                <button type="button" class="swatch" data-color="#a78bfa" style="background:#a78bfa" title="Violet"></button>
+                <button type="button" class="swatch" data-color="#fbbf24" style="background:#fbbf24" title="Amber"></button>
+                <button type="button" class="swatch" data-color="#f472b6" style="background:#f472b6" title="Rose"></button>
+                <input id="customColorPicker" type="color" value="#60a5fa" class="color-picker" title="Custom Color" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Surface Theme</label>
+                <select id="bgStyleSelect" class="subtle-select full">
+                  <option value="obsidian">Obsidian Dark</option>
+                  <option value="amoled">AMOLED Pure Black</option>
+                  <option value="slate">Cool Slate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>System Font</label>
+                <select id="fontFamilySelect" class="subtle-select full">
+                  <option value="system">System Default</option>
+                  <option value="sans">Clean Sans</option>
+                  <option value="mono">Monospace Code</option>
+                  <option value="serif">Editorial Serif</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PLUGINS -->
+        <div id="stab-plugins" class="stab-pane">
+          <div class="provider-box">
+            <div class="section-cap">Coding &amp; Utility Plugins</div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">GitHub Auto-Analyzer</div><div class="toggle-sub">Auto-read README &amp; files on pasted GitHub links</div></div>
+              <input id="pluginGithubToggle" type="checkbox" checked />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Three.js / Canvas Video Studio</div><div class="toggle-sub">3D/2D animated videos with WebM recording</div></div>
+              <input id="pluginVideoToggle" type="checkbox" checked />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Web Fetch Docs Reader</div><div class="toggle-sub">Allow Agent to read web pages via fetch_url</div></div>
+              <input id="pluginWebFetchToggle" type="checkbox" checked />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Strict Lint &amp; QA Guard</div><div class="toggle-sub">Enforce syntax &amp; edge-case verification</div></div>
+              <input id="pluginLintToggle" type="checkbox" checked />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Auto-APK Builder (Termux)</div><div class="toggle-sub">Compile Android apps &amp; show Install APK in chat</div></div>
+              <input id="pluginAutoApkToggle" type="checkbox" checked />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Security &amp; Bug Scanner</div><div class="toggle-sub">Audit code for injection, XSS, leaks, and nulls</div></div>
+              <input id="pluginSecurityToggle" type="checkbox" />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Auto-Docs &amp; Comments</div><div class="toggle-sub">Keep docstrings and README synced</div></div>
+              <input id="pluginDocsToggle" type="checkbox" />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Performance Optimizer</div><div class="toggle-sub">Prioritize O(n) logic &amp; 60fps mobile UI</div></div>
+              <input id="pluginPerfToggle" type="checkbox" checked />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: AGENT & BACKGROUND -->
+        <div id="stab-agent" class="stab-pane">
+          <div class="provider-box">
+            <div class="section-cap">Agent &amp; Background</div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Verify After Thinking</div><div class="toggle-sub">Recheck answers before showing final result</div></div>
+              <input id="verifyToggle" type="checkbox" checked />
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-title">Background Mode (Stops on App Close)</div><div class="toggle-sub">Run with screen off; stops when swiped closed</div></div>
+              <input id="bg247Toggle" type="checkbox" checked />
+            </div>
+            <div class="util-actions">
+              <button type="button" id="batteryUnrestrictedBtn" class="text-btn">Allow Unrestricted Battery</button>
+            </div>
+            <div class="field"><label>GitHub PAT Token (optional)</label><input id="githubTokenSettingsInput" type="password" placeholder="ghp_..." /></div>
+            <div class="grid-2">
+              <div class="field"><label>Custom Steps (0 = Unlimited)</label><input id="maxStepsInput" type="number" min="0" max="100" value="25" /></div>
+              <div class="field"><label>Temperature</label><input id="tempInput" type="number" step="0.1" min="0" max="1.5" value="0.2" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveSettingsBtn" class="solid-btn lg">Save All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSPACE MODAL -->
+  <div id="workspaceModal" class="modal hidden">
+    <div class="modal-card sm">
+      <div class="modal-header">
+        <h2>Workspaces</h2>
+        <button id="closeWorkspaceBtn" class="ghost-icon-btn sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="workspaceList" class="workspace-list"></div>
+        <div class="field">
+          <label>New Workspace</label>
+          <div class="row-inline">
+            <input id="newWorkspaceInput" type="text" placeholder="project-name" />
+            <button id="createWorkspaceBtn" class="solid-btn">Create</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-LAUNCH PERMISSIONS ONBOARDING MODAL -->
+  <div id="onboardingModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Welcome to AURA</h2>
+      </div>
+      <div class="modal-body">
+        <p class="util-desc">Grant these permissions so AURA can build &amp; install APKs, save projects, and notify you in the background:</p>
+        <div class="perm-list">
+          <div class="perm-item">
+            <div class="perm-info">
+              <div class="perm-name">Storage &amp; Notifications</div>
+              <div class="perm-desc">Save/export projects, read files, and reply from notifications</div>
+            </div>
+            <button type="button" id="grantCorePermsBtn" class="solid-btn">Grant</button>
+          </div>
+          <div class="perm-item">
+            <div class="perm-info">
+              <div class="perm-name">Install Built APKs</div>
+              <div class="perm-desc">Allow installing Android apps compiled by AURA</div>
+            </div>
+            <button type="button" id="grantInstallPermBtn" class="text-btn">Allow</button>
+          </div>
+          <div class="perm-item">
+            <div class="perm-info">
+              <div class="perm-name">Unrestricted Battery</div>
+              <div class="perm-desc">Keep long AI coding tasks running while screen is off</div>
+            </div>
+            <button type="button" id="grantBatteryPermBtn" class="text-btn">Allow</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="finishOnboardingBtn" class="solid-btn lg">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
